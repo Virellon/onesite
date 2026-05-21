@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaTech Solutions — Conseil en Ingénierie</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #00ff88;
+    --green-dim: #00cc6a;
+    --green-dark: #003d20;
+    --green-mid: #00ff8844;
+    --green-glow: 0 0 20px #00ff8866;
+    --bg: #050a07;
+    --bg2: #080f0a;
+    --bg3: #0a140c;
+    --gray: #1a2e1e;
+    --gray2: #243328;
+    --text-muted: #3a6645;
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-display: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--green);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ─── CURSOR ─── */
+  .cursor {
+    width: 12px; height: 12px;
+    border: 1.5px solid var(--green);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: screen;
+  }
+  .cursor.hover { width: 28px; height: 28px; background: var(--green-mid); }
+
+  /* ─── SCAN LINE EFFECT ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 9998;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,255,136,0.015) 2px,
+      rgba(0,255,136,0.015) 4px
+    );
+    pointer-events: none;
+    animation: scanline 8s linear infinite;
+  }
+  @keyframes scanline {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100vh; }
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::after {
+    content: '';
+    position: fixed; inset: 0; z-index: 9997;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(5, 10, 7, 0.9);
+    border-bottom: 1px solid var(--green-dark);
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--green);
+    text-shadow: var(--green-glow);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-bracket { color: var(--text-muted); font-size: 1.4rem; font-weight: 300; }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s, text-shadow 0.2s;
+    position: relative;
+  }
+  .nav-links a::before { content: '// '; }
+  .nav-links a:hover { color: var(--green); text-shadow: var(--green-glow); }
+
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--bg);
+    background: var(--green);
+    border: none;
+    padding: 0.5rem 1.4rem;
+    cursor: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: box-shadow 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { box-shadow: var(--green-glow), 0 0 40px #00ff8844; transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Grid background */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,136,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,136,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+
+  /* Glowing orb */
+  .hero-orb {
+    position: absolute;
+    top: 20%; right: 5%;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,255,136,0.08) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 40px; height: 1px;
+    background: var(--green-dim);
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    max-width: 800px;
+    margin-bottom: 0.3rem;
+  }
+  .hero-title .line1 { color: var(--green); text-shadow: var(--green-glow); }
+  .hero-title .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--green-dark);
+    font-size: clamp(2.2rem, 5.5vw, 4.8rem);
+  }
+  .hero-title .line3 { color: var(--green-dim); font-size: clamp(1.8rem, 4vw, 3.5rem); }
+
+  .hero-desc {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 2rem 0 3rem;
+    line-height: 1.8;
+    border-left: 2px solid var(--green-dark);
+    padding-left: 1.5rem;
+  }
+
+  .hero-actions { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+
+  .btn-primary {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--green);
+    padding: 0.85rem 2.2rem;
+    border: none;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: box-shadow 0.3s, transform 0.15s;
+    position: relative;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 30px #00ff8866, 0 0 60px #00ff8833;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green);
+    background: transparent;
+    padding: 0.85rem 2.2rem;
+    border: 1px solid var(--green-dark);
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .btn-secondary:hover { border-color: var(--green); background: var(--green-mid); }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    display: flex; gap: 0; flex-wrap: wrap;
+    border-top: 1px solid var(--green-dark);
+    border-bottom: 1px solid var(--green-dark);
+    margin: 4rem 0 0;
+  }
+  .stat {
+    flex: 1; min-width: 150px;
+    padding: 1.8rem 2rem;
+    border-right: 1px solid var(--green-dark);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .stat:last-child { border-right: none; }
+  .stat:hover { background: var(--bg3); }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--green);
+    text-shadow: var(--green-glow);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+    display: block;
+  }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 6rem 3rem; position: relative; }
+
+  .section-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--green);
+    text-shadow: 0 0 30px rgba(0,255,136,0.3);
+    margin-bottom: 1rem;
+    letter-spacing: 0.05em;
+  }
+  .section-sub {
+    color: var(--text-muted);
+    font-size: 1rem;
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--bg2); }
+
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--green-dark);
+    border: 1px solid var(--green-dark);
+  }
+
+  .service-card {
+    background: var(--bg2);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--green);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: var(--bg3); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--green-dim);
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+    opacity: 0.6;
+  }
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.3em;
+    margin-bottom: 1rem;
+  }
+  .service-name {
+    font-family: var(--font-body);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .service-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .service-arrow {
+    position: absolute; bottom: 1.5rem; right: 1.8rem;
+    font-family: var(--font-mono);
+    font-size: 1.2rem;
+    color: var(--green-dark);
+    transition: color 0.3s, transform 0.3s;
+  }
+  .service-card:hover .service-arrow { color: var(--green); transform: translate(4px, -4px); }
+
+  /* ─── ABOUT ─── */
+  #about {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 480px;
+  }
+
+  .about-box {
+    border: 1px solid var(--green-dark);
+    width: 100%; height: 100%;
+    position: relative;
+    background: var(--bg2);
+    overflow: hidden;
+  }
+
+  /* Animated circuit lines */
+  .circuit-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(90deg, transparent 49.5%, rgba(0,255,136,0.06) 49.5%, rgba(0,255,136,0.06) 50.5%, transparent 50.5%),
+      linear-gradient(0deg, transparent 49.5%, rgba(0,255,136,0.06) 49.5%, rgba(0,255,136,0.06) 50.5%, transparent 50.5%),
+      linear-gradient(90deg, transparent 24.5%, rgba(0,255,136,0.03) 24.5%, rgba(0,255,136,0.03) 25.5%, transparent 25.5%),
+      linear-gradient(0deg, transparent 24.5%, rgba(0,255,136,0.03) 24.5%, rgba(0,255,136,0.03) 25.5%, transparent 25.5%);
+    background-size: 100% 100%;
+  }
+
+  .about-center-text {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .about-big-num {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0,255,136,0.3);
+    line-height: 1;
+  }
+
+  .about-corner {
+    position: absolute;
+    width: 20px; height: 20px;
+  }
+  .about-corner.tl { top: 0; left: 0; border-top: 2px solid var(--green); border-left: 2px solid var(--green); }
+  .about-corner.tr { top: 0; right: 0; border-top: 2px solid var(--green); border-right: 2px solid var(--green); }
+  .about-corner.bl { bottom: 0; left: 0; border-bottom: 2px solid var(--green); border-left: 2px solid var(--green); }
+  .about-corner.br { bottom: 0; right: 0; border-bottom: 2px solid var(--green); border-right: 2px solid var(--green); }
+
+  .terminal-block {
+    position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--green-dim);
+    line-height: 1.8;
+    opacity: 0.7;
+  }
+  .terminal-line::before { content: '> '; color: var(--text-muted); }
+  .cursor-blink {
+    display: inline-block; width: 7px; height: 0.9em;
+    background: var(--green); vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+  .about-text .section-sub { margin-bottom: 2rem; }
+
+  .about-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2.5rem; }
+  .about-list li {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    padding-left: 1.4rem;
+    position: relative;
+  }
+  .about-list li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--green);
+  }
+
+  /* ─── EXPERTISE ─── */
+  #expertise { background: var(--bg2); }
+
+  .expertise-header { margin-bottom: 3.5rem; }
+
+  .expertise-items { display: flex; flex-direction: column; gap: 0; }
+
+  .expertise-item {
+    display: flex; align-items: center; gap: 2rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--green-dark);
+    cursor: none;
+    transition: padding-left 0.3s;
+  }
+  .expertise-item:hover { padding-left: 1rem; }
+
+  .exp-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--green-dark);
+    width: 30px; flex-shrink: 0;
+  }
+  .exp-name {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--green);
+    flex: 1;
+    letter-spacing: 0.05em;
+  }
+  .exp-bar-wrap {
+    flex: 2;
+    height: 2px;
+    background: var(--green-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .exp-bar {
+    height: 100%;
+    background: var(--green);
+    box-shadow: var(--green-glow);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);
+  }
+  .exp-bar.animated { transform: scaleX(1); }
+  .exp-pct {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    width: 35px; text-align: right; flex-shrink: 0;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+
+  .contact-info { }
+  .contact-details { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    border-left: 2px solid var(--green-dark); padding-left: 1rem;
+    transition: border-color 0.3s;
+  }
+  .contact-item:hover { border-color: var(--green); }
+  .contact-item-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+  .contact-item-val {
+    font-size: 0.95rem;
+    color: var(--green);
+    font-weight: 400;
+  }
+
+  .contact-form { }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .form-input, .form-textarea, .form-select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--green-dark);
+    color: var(--green);
+    padding: 0.8rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    -webkit-appearance: none;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 1px var(--green-dark), 0 0 20px #00ff8822;
+  }
+  .form-textarea { min-height: 120px; resize: vertical; }
+  .form-select option { background: var(--bg); }
+
+  .form-submit {
+    width: 100%;
+    background: var(--green);
+    color: var(--bg);
+    border: none;
+    padding: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: box-shadow 0.3s, transform 0.15s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .form-submit:hover {
+    box-shadow: 0 0 30px #00ff8866;
+    transform: translateY(-2px);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--green-dark);
+    padding: 2.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    background: var(--bg2);
+  }
+
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--green);
+    letter-spacing: 0.15em;
+  }
+
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .footer-links a {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--green); }
+
+  /* ─── DIVIDERS ─── */
+  .divider {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--green-dark);
+    letter-spacing: 0.2em;
+    text-align: center;
+    padding: 0.5rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  .fade-in:nth-child(2) { transition-delay: 0.1s; }
+  .fade-in:nth-child(3) { transition-delay: 0.2s; }
+  .fade-in:nth-child(4) { transition-delay: 0.3s; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #about, #contact { grid-template-columns: 1fr; gap: 3rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .about-visual { max-width: 100%; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .services-header { flex-direction: column; }
+    .stats-bar { flex-direction: column; }
+    .stat { border-right: none; border-bottom: 1px solid var(--green-dark); }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <span class="logo-bracket">[</span>
+    NOVATECH
+    <span class="logo-bracket">]</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Démarrer un projet</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-tag">Conseil en ingénierie avancée</div>
+  <h1 class="hero-title">
+    <span class="line1 fade-in">NOVA</span>
+    <span class="line2 fade-in">TECH</span>
+    <span class="line3 fade-in">SOLUTIONS</span>
+  </h1>
+  <p class="hero-desc fade-in">
+    Nous accompagnons les entreprises dans la conception, l'intégration et l'optimisation de systèmes d'ingénierie complexes. Précision. Innovation. Performance.
+  </p>
+  <div class="hero-actions fade-in">
+    <a href="#services" class="btn-primary">Explorer nos services</a>
+    <a href="#contact" class="btn-secondary">Nous contacter</a>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat fade-in">
+      <span class="stat-num">45+</span>
+      <span class="stat-label">Collaborateurs</span>
+    </div>
+    <div class="stat fade-in">
+      <span class="stat-num">12</span>
+      <span class="stat-label">Années d'expertise</span>
+    </div>
+    <div class="stat fade-in">
+      <span class="stat-num">200+</span>
+      <span class="stat-label">Projets livrés</span>
+    </div>
+    <div class="stat fade-in">
+      <span class="stat-num">98%</span>
+      <span class="stat-label">Satisfaction client</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider">──────── NovaTech Solutions ──── conseil en ingénierie ──── Paris ────────</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div>
+      <p class="section-tag">// 01 — Ce que nous faisons</p>
+      <h2 class="section-title">Nos Services</h2>
+      <p class="section-sub">Des prestations sur mesure pour chaque phase de votre projet d'ingénierie.</p>
+    </div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">SVC_001.exe</div>
+      <div class="service-num">// 01</div>
+      <div class="service-name">Conseil Stratégique</div>
+      <div class="service-desc">Analyse de faisabilité, cadrage technique et définition des architectures systèmes adaptées à vos enjeux métier.</div>
+      <span class="service-arrow">↗</span>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">SVC_002.exe</div>
+      <div class="service-num">// 02</div>
+      <div class="service-name">Ingénierie Système</div>
+      <div class="service-desc">Conception, modélisation et validation de systèmes complexes dans les secteurs industriel, énergétique et numérique.</div>
+      <span class="service-arrow">↗</span>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">SVC_003.exe</div>
+      <div class="service-num">// 03</div>
+      <div class="service-name">Intégration Technique</div>
+      <div class="service-desc">Déploiement et intégration de solutions techniques en environnements critiques, avec suivi rigoureux des délais.</div>
+      <span class="service-arrow">↗</span>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">SVC_004.exe</div>
+      <div class="service-num">// 04</div>
+      <div class="service-name">Gestion de Projet</div>
+      <div class="service-desc">Pilotage de projets d'ingénierie de bout en bout : planning, risques, budget et coordination des équipes pluridisciplinaires.</div>
+      <span class="service-arrow">↗</span>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">SVC_005.exe</div>
+      <div class="service-num">// 05</div>
+      <div class="service-name">Audit & Optimisation</div>
+      <div class="service-desc">Diagnostic de l'existant, identification des points de friction et mise en œuvre de plans d'amélioration mesurables.</div>
+      <span class="service-arrow">↗</span>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">SVC_006.exe</div>
+      <div class="service-num">// 06</div>
+      <div class="service-name">Formation & Transfert</div>
+      <div class="service-desc">Programmes de montée en compétences techniques pour vos équipes, sur site ou à distance, adaptés à votre contexte.</div>
+      <span class="service-arrow">↗</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual fade-in">
+    <div class="about-box">
+      <div class="about-corner tl"></div>
+      <div class="about-corner tr"></div>
+      <div class="about-corner bl"></div>
+      <div class="about-corner br"></div>
+      <div class="circuit-lines"></div>
+      <div class="about-center-text">
+        <div class="about-big-num">NT</div>
+      </div>
+      <div class="terminal-block">
+        <div class="terminal-line">NovaTech Solutions v3.2.1</div>
+        <div class="terminal-line">Status: OPERATIONAL</div>
+        <div class="terminal-line">Secteur: Conseil en ingénierie</div>
+        <div class="terminal-line">Collaborateurs: 45</div>
+        <div class="terminal-line">Services: 3 business units</div>
+        <div class="terminal-line">Uptime: 12 ans <span class="cursor-blink"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-text fade-in">
+    <p class="section-tag">// 02 — Qui sommes-nous</p>
+    <h2 class="section-title">À Propos</h2>
+    <p class="section-sub">
+      Fondée il y a plus de 12 ans, NovaTech Solutions est une PME à taille humaine spécialisée dans le conseil en ingénierie pour les entreprises en phase de transformation ou de croissance.
+    </p>
+    <p class="section-sub" style="margin-top:1rem;">
+      Nos 45 collaborateurs répartis en 3 services apportent une expertise pluridisciplinaire alliant rigueur technique et vision stratégique.
+    </p>
+    <ul class="about-list">
+      <li>Spécialistes en systèmes d'ingénierie complexes</li>
+      <li>Interlocuteurs uniques, équipes dédiées par projet</li>
+      <li>Certifiés ISO 9001 — Qualité & processus maîtrisés</li>
+      <li>Présence nationale, interventions sur site ou remote</li>
+    </ul>
+    <a href="#contact" class="btn-primary">Travailler avec nous</a>
+  </div>
+</section>
+
+<div class="divider">──── expertise ──── performance ──── innovation ──── fiabilité ──── ingénierie ────</div>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="expertise-header">
+    <p class="section-tag">// 03 — Domaines de compétence</p>
+    <h2 class="section-title">Expertise Technique</h2>
+    <p class="section-sub">Nos niveaux de maîtrise par domaine, construits sur 12 ans de terrain.</p>
+  </div>
+
+  <div class="expertise-items">
+    <div class="expertise-item fade-in">
+      <span class="exp-num">01</span>
+      <span class="exp-name">Ingénierie Système</span>
+      <div class="exp-bar-wrap"><div class="exp-bar" data-width="0.96"></div></div>
+      <span class="exp-pct">96%</span>
+    </div>
+    <div class="expertise-item fade-in">
+      <span class="exp-num">02</span>
+      <span class="exp-name">Gestion de Projet Industriel</span>
+      <div class="exp-bar-wrap"><div class="exp-bar" data-width="0.92"></div></div>
+      <span class="exp-pct">92%</span>
+    </div>
+    <div class="expertise-item fade-in">
+      <span class="exp-num">03</span>
+      <span class="exp-name">Architecture & Infrastructure IT</span>
+      <div class="exp-bar-wrap"><div class="exp-bar" data-width="0.88"></div></div>
+      <span class="exp-pct">88%</span>
+    </div>
+    <div class="expertise-item fade-in">
+      <span class="exp-num">04</span>
+      <span class="exp-name">Optimisation des Processus</span>
+      <div class="exp-bar-wrap"><div class="exp-bar" data-width="0.91"></div></div>
+      <span class="exp-pct">91%</span>
+    </div>
+    <div class="expertise-item fade-in">
+      <span class="exp-num">05</span>
+      <span class="exp-name">Sécurité & Conformité</span>
+      <div class="exp-bar-wrap"><div class="exp-bar" data-width="0.85"></div></div>
+      <span class="exp-pct">85%</span>
+    </div>
+    <div class="expertise-item fade-in">
+      <span class="exp-num">06</span>
+      <span class="exp-name">Transition Énergétique & RSE</span>
+      <div class="exp-bar-wrap"><div class="exp-bar" data-width="0.78"></div></div>
+      <span class="exp-pct">78%</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info fade-in">
+    <p class="section-tag">// 04 — Parlons de votre projet</p>
+    <h2 class="section-title">Contact</h2>
+    <p class="section-sub">Décrivez-nous votre projet. Nous reviendrons vers vous sous 24h ouvrées.</p>
+
+    <div class="contact-details">
+      <div class="contact-item">
+        <div>
+          <div class="contact-item-label">Adresse</div>
+          <div class="contact-item-val">12 Rue de l'Ingénierie, 75008 Paris</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-val">contact@novatech-solutions.fr</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="contact-item-label">Téléphone</div>
+          <div class="contact-item-val">+33 1 42 00 00 00</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="contact-item-label">Horaires</div>
+          <div class="contact-item-val">Lun — Ven / 09:00 → 18:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form fade-in">
+    <div class="form-group">
+      <label class="form-label">Nom complet</label>
+      <input type="text" class="form-input" placeholder="Jean Dupont">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email professionnel</label>
+      <input type="email" class="form-input" placeholder="j.dupont@entreprise.fr">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Entreprise</label>
+      <input type="text" class="form-input" placeholder="Votre entreprise">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Type de besoin</label>
+      <select class="form-select">
+        <option value="">— Sélectionner —</option>
+        <option>Conseil stratégique</option>
+        <option>Ingénierie système</option>
+        <option>Intégration technique</option>
+        <option>Gestion de projet</option>
+        <option>Audit & optimisation</option>
+        <option>Formation</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Message</label>
+      <textarea class="form-textarea" placeholder="Décrivez votre projet en quelques lignes..."></textarea>
+    </div>
+    <button class="form-submit" type="button">Envoyer le message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">[ NOVATECH SOLUTIONS ]</div>
+  <ul class="footer-links">
+    <li><a href="#">Mentions légales</a></li>
+    <li><a href="#">Politique de confidentialité</a></li>
+    <li><a href="#">Plan du site</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 NovaTech Solutions — Tous droits réservés</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .service-card, .expertise-item').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  });
+
+  // Scroll animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // Animate bars
+        e.target.querySelectorAll('.exp-bar').forEach(bar => {
+          setTimeout(() => bar.classList.add('animated'), 200);
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  document.querySelectorAll('.expertise-item').forEach(el => observer.observe(el));
+
+  // Trigger hero animations immediately
+  document.querySelectorAll('.hero .fade-in').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 200 + i * 150);
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+
+  // Nav active on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 200) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--green)' : '';
+    });
+  });
+</script>
+</body>
+</html>
